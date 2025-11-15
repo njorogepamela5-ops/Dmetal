@@ -1,23 +1,38 @@
-import logo from './logo.svg';
-import './App.css';
+import React, { useState } from 'react';
+import ProductList from './pages/ProductList';
+import Counting from './pages/Counting';
+import Dashboard from './pages/Dashboard';
 
 function App() {
+  const [selectedProducts, setSelectedProducts] = useState([]);
+  const [showDashboard, setShowDashboard] = useState(false);
+
+  // Show Dashboard page if requested
+  if (showDashboard) {
+    return <Dashboard onBack={() => setShowDashboard(false)} />;
+  }
+
+  // Show Counting page if products are selected
+  if (selectedProducts.length > 0) {
+    return (
+      <Counting
+        products={selectedProducts}
+        onBack={() => setSelectedProducts([])}
+      />
+    );
+  }
+
+  // Default: show product list with Dashboard button
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+    <div style={{ maxWidth: 600, margin: '0 auto', padding: 20, fontFamily: 'Arial, sans-serif' }}>
+      <button
+        onClick={() => setShowDashboard(true)}
+        style={{ marginBottom: 20, padding: '8px 16px', fontSize: 16, cursor: 'pointer' }}
+      >
+        View Dashboard
+      </button>
+
+      <ProductList onStartCounting={setSelectedProducts} />
     </div>
   );
 }
